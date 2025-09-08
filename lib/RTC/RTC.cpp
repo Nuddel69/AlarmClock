@@ -36,7 +36,7 @@ static void _register_read(unsigned char reg, unsigned char *data) {
 
   for (int i = 0; i < 8; i++) {
     digitalWrite(_config.clk, LOW);
-    *data |= digitalRead(_config.io) & (1 << i);
+    *data |= digitalRead(_config.io) << i;
     digitalWrite(_config.clk, HIGH);
   }
 
@@ -75,7 +75,46 @@ int rtc_ready(void) {
 
 int rtc_set_WP(bool state) {
   unsigned char status;
-  _register_write(_REG_CONTROL, (state & (0x80)));
+  _register_write(_REG_CONTROL, ((state << 7) & (0x80)));
   _register_read(_REG_CONTROL, &status);
-  return !(status == (state & 0x80));
+  return !(status == ((state << 7) & 0x80));
+}
+
+int rtc_set_date(struct date_time *date) {
+  if (rtc_ready()) {
+    return RTC_ERR_WP;
+  }
+
+  _register_write(_REG_DAY, (date->weekday)); // Write day
+
+  _register_write(_REG_DATE,
+                  (((date->date / 10) << 4) | (date->date % 10))); // Write date
+
+  _register_write(_REG_MONTH, (((date->month / 10) << 4) |
+                               (date->month % 10))); // Write month
+
+  _register_write(_REG_YEAR,
+                  ((((date->year - 2000) / 10) << 4) |
+                   ((date->year - 2000) % 10))); // Write year - this is dumb...
+
+  return RTC_SUCCESS;
+}
+
+int rtc_get_date(struct date_time *date) {
+  unsigned char buffer;
+
+  _register_read(_REG_DAY, &buffer);
+  date->weekday = (int)(buffer & 0x07);
+
+  _register_read(_REG_DATE, &buffer);
+  date->date = ((int)((buffer & (3 << 4)) >> 4) * 10) + (int)(buffer & 0x0F);
+
+  _register_read(_REG_MONTH, &buffer);
+  date->month = ((int)((buffer & (1 << 4)) >> 4) * 10) + (int)(buffer & 0x0F);
+
+  _register_read(_REG_YEAR, &buffer);
+  date->year =
+      (((int)((buffer & 0xF0) >> 4) * 10) + (int)(buffer & 0x0F)) + 2000;
+
+  return RTC_SUCCESS;
 }
