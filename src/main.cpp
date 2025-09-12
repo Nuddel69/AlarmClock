@@ -7,22 +7,25 @@
 #include "RTC.h"
 
 // RTC Pin definitions
-#define CE 4   // Pulled down
+#define CE 2   // Pulled down
 #define IO 3   // Pulled down
-#define SCLK 2 // Pulled down
+#define SCLK 4 // Pulled down
 
 unsigned char data_buf;
 struct date_time time;
-struct date_time curr_time = {0, 0, 0, 1, 8, 9, 2025};
+struct date_time curr_time = {0, 50, 22, 5, 12, 9, 2025};
 
 void setup() {
   rtc_init({CE, IO, SCLK});
-  Serial.begin(9600);
   rtc_set_date(&curr_time);
+  rtc_set_time(&curr_time);
+
+  Serial.begin(9600);
 }
 
 void loop() {
   rtc_get_date(&time);
+  rtc_get_time(&time);
 
   Serial.println("----------");
 
@@ -37,6 +40,13 @@ void loop() {
   Serial.println(time.weekday);
   Serial.println("----------");
   Serial.println("");
+
+  Serial.println("Time: ");
+  Serial.print(time.hours);
+  Serial.print(":");
+  Serial.print(time.minutes);
+  Serial.print(":");
+  Serial.println(time.seconds);
 
   delay(1);
 }

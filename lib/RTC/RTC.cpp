@@ -118,3 +118,40 @@ int rtc_get_date(struct date_time *date) {
 
   return RTC_SUCCESS;
 }
+
+int rtc_get_time(struct date_time *time) {
+
+  unsigned char buffer;
+
+  _register_read(_REG_SECONDS, &buffer);
+  time->seconds = ((int)((buffer & 0x70) >> 4) * 10) + (int)(buffer & 0x0F);
+
+  _register_read(_REG_MINUTES, &buffer);
+  time->minutes = ((int)((buffer & 0x70) >> 4) * 10) + (int)(buffer & 0x0F);
+
+  _register_read(_REG_HOURS, &buffer);
+  time->hours = ((int)((buffer & (3 << 4)) >> 4) * 10) + (int)(buffer & 0x0F);
+
+  return RTC_SUCCESS;
+}
+
+int rtc_set_time(struct date_time *time) {
+  if (rtc_ready()) {
+    return RTC_ERR_WP;
+  }
+
+  _register_write(
+      _REG_SECONDS,
+      ((time->seconds / 10) << 4) |
+          (time->seconds % 10)); // Write seconds and disable clock halt
+
+  _register_write(_REG_MINUTES,
+                  ((time->minutes / 10) << 4) |
+                      (time->minutes % 10)); // Write minutes
+
+  _register_write(_REG_HOURS,
+                  (((time->hours / 10) << 4) |
+                   (time->hours % 10))); // Write hours in 24h format
+
+  return RTC_SUCCESS;
+}
