@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "lcsc")(type "KiCad")(uri "/home/matsb/Documents/Projects/CustomLibs/AlarmClock/symbol/lcsc.kicad_sym")(options "")(descr ""))
+)
