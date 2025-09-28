@@ -4,8 +4,6 @@
 // Return codes
 #define RTC_ERR_WP 1  // Attempted write with WRITE PROTECT enabled
 #define RTC_SUCCESS 0 // READ/WRITE success
-// #define RTC_ERR_
-// #define RTC_ERR_
 
 struct _rtc_config {
   int chip_enable;

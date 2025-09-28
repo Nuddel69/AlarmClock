@@ -155,3 +155,19 @@ int rtc_set_time(struct date_time *time) {
 
   return RTC_SUCCESS;
 }
+
+int rtc_get_datetime(struct date_time *time) {
+  int status = 0;
+
+  status = rtc_get_date(time);
+  if (status) {
+    return status;
+  }
+
+  status = rtc_get_time(time);
+  if (status) {
+    return status;
+  }
+
+  return status;
+}
