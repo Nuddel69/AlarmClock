@@ -11,6 +11,8 @@ void Register_init(Register *reg) {
   digitalWrite(reg->dat, LOW);
   digitalWrite(reg->latch, LOW);
   digitalWrite(reg->rcls, HIGH);
+
+  Register_clear(reg);
 }
 
 void Register_push_byte(Register *reg, unsigned char data) {
