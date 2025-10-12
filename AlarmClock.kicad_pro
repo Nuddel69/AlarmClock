@@ -498,6 +498,30 @@
         "via_diameter": 0.6858,
         "via_drill": 0.3302,
         "wire_width": 6
+      },
+      {
+        "name": "Analog",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
+        "schematic_color": "rgb(0, 0, 125)"
+      },
+      {
+        "name": "Digital",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 1,
+        "schematic_color": "rgb(0, 125, 0)"
+      },
+      {
+        "name": "Ground",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2,
+        "schematic_color": "rgb(0, 0, 0)"
+      },
+      {
+        "name": "Power",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 3,
+        "schematic_color": "rgb(255, 3, 16)"
       }
     ],
     "meta": {
@@ -638,6 +662,14 @@
     [
       "5e250849-0a03-4d29-9abb-e529550e1eac",
       "Root"
+    ],
+    [
+      "937e82a7-8369-4d6b-ac8e-c429ec27ca68",
+      "Actuator Board1"
+    ],
+    [
+      "ed3a213d-3c32-4a3b-ab10-04c9a7672172",
+      "Actuator Board"
     ]
   ],
   "text_variables": {}
